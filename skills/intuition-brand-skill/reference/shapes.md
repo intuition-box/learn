@@ -67,8 +67,8 @@ Fields of claims: atoms in their shapes, joined by faint bonds, few and clear. E
 | Field | Look | For |
 |---|---|---|
 | Intuition Universe | The homepage's universe: atoms in their protocol colors forming the Intuition logo's ring on white, still and solid, without the welcome or Play | Light surfaces, wallpapers |
-| Universe | Atoms in their protocol colors scattered on Midnight | Dark surfaces, wallpapers |
-| Universe, light | The same on white | Light surfaces, wallpapers |
+| Universe | Atoms in their protocol colors scattered on Midnight, after Saulo's drawing: every star in every size, each atom 4 to 24 of the drawing's pixels by its size in it, scaled with the frame as the rest is | Dark surfaces, wallpapers |
+| Universe, light | The same on white, every star of the drawing in every size, each atom 6 to 26 of the drawing's pixels by its size in it and scaled with the frame as the rest is (1.78 times that on the 2560 desktop), as a colored shape on white looks smaller than on the dark (the irradiation illusion) | Light surfaces, wallpapers |
 | Atoms | The four atom shapes as solids in their protocol colors, drawn as [3d.md](3d.md) says (a sphere and three prisms 0.4 of a unit deep, each lit from its core, no more saturated than the role colors; glowing on Midnight, and not on white), each turned its own way, among small filled atoms in their colors, a few far ones out of focus, on Midnight or on white. Its triangle is turned 10° in its own plane: an exception for this picture only, never a rule to follow | Dark and light surfaces, wallpapers, social images |
 | Observed | The triple is the light: its atoms are solids that glow in their protocol colors, drawn as [3d.md](3d.md) says, facing straight on as its flat atoms did (a sphere, and a triangle and a square showing only their fronts), and the atoms in the dark around it are solids in Graphite, each face lit by how far it turns to the triple and how near it stands, bright in the triple's own colors, no white, where it turns to it, near black where it turns away; its bonds run center to center, with no glow. The big sphere stands behind the triple; each solid casts a soft shadow away from the light. Its ground is Graphite 950, not Midnight: an exception for this picture only, never a rule to follow | Dark surfaces, wallpapers, social images |
 | Orbit | Observed's light and solids in another composition: the subject, a sphere, in front of a big sphere, the predicate below it and the object above, all three facing straight on as Observed's, among a small sphere, a solid triangle and a small cube lit in the triple's own colors, its bonds center to center with no glow. Graphite 950, as Observed | Dark surfaces, wallpapers, social images |
@@ -86,6 +86,7 @@ Made to the size each place asks for, with room left where the place lays its ow
 |---|---|---|
 | X avatar | 400 × 400 | The mark in Midnight, centered on white |
 | X avatar, Intuition Universe | 400 × 400 | The homepage's universe zoomed on the Intuition logo: only the logo's atoms, each in its place, the smallest removed and the next ones grown, on white or on Midnight |
+| X avatar, Midnight | 400 × 400 | The reversed mark in white, centered on Midnight |
 
 ## Rules
 

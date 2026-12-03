@@ -554,14 +554,18 @@ export const intuitionUniversePhone = (): string =>
 export const universeDesktop = (): string =>
   svgDocument(
     PRESETS.desktop,
-    figmaUniverseSvg(PRESETS.desktop.width / 1440),
+    figmaUniverseSvg(PRESETS.desktop.width / DRAWING_WIDTH, 'landscape', {
+      range: MIDNIGHT_ATOMS,
+    }),
     LOGO_HEX,
   );
 
 export const universePhone = (): string =>
   svgDocument(
     PRESETS.phone,
-    figmaUniverseSvg(PRESETS.phone.width / UNIVERSE_PHONE.width, 'portrait'),
+    figmaUniverseSvg(PRESETS.phone.width / UNIVERSE_PHONE.width, 'portrait', {
+      range: MIDNIGHT_ATOMS,
+    }),
     LOGO_HEX,
   );
 
@@ -619,14 +623,46 @@ export function intuitionUniverseSocial(
   );
 }
 
-/** The Universe in one of its social sizes, dark or light. */
+/**
+ * On Midnight, every star of the drawing, each atom 4 to 24 of the
+ * drawing's pixels by its size in it, scaled with the frame as the rest of
+ * the picture is (Saulo, 2026-12-03).
+ */
+const MIDNIGHT_ATOMS = [4, 24] as const;
+
+/**
+ * On white, every star of the drawing, each atom 6 to 26 of the drawing's
+ * pixels by its size in it, scaled with the frame as the rest of the
+ * picture is: a colored shape on white looks smaller than on the dark (the
+ * irradiation illusion). Saulo's sizes, after steps either way (2026-12-03).
+ */
+const LIGHT_ATOMS = [6, 26] as const;
+
+/** The drawing's width: a frame's share of it scales the light atoms with the frame. */
+const DRAWING_WIDTH = 1440;
+
+/** Atoms' sizes in the drawing's pixels, as a frame `width` wide shows them: scaled with it. */
+const scaledAtoms = (
+  atoms: readonly [number, number],
+  width: number,
+): [number, number] => [
+  (atoms[0] * width) / DRAWING_WIDTH,
+  (atoms[1] * width) / DRAWING_WIDTH,
+];
+
+/** The Universe in one of its social sizes, dark or light: every star, its atoms scaled with the frame's width. */
 export function universeSocial(
   preset: keyof typeof UNIVERSE_SOCIAL,
   ground: 'dark' | 'light',
 ): string {
   return svgDocument(
     PRESETS[preset],
-    figmaUniverseSvg(1, UNIVERSE_SOCIAL[preset]),
+    figmaUniverseSvg(1, UNIVERSE_SOCIAL[preset], {
+      range: scaledAtoms(
+        ground === 'dark' ? MIDNIGHT_ATOMS : LIGHT_ATOMS,
+        UNIVERSE_SOCIAL[preset].width,
+      ),
+    }),
     ground === 'dark' ? LOGO_HEX : GRAPHITE[0],
   );
 }
@@ -699,18 +735,22 @@ export function longShadows(preset: keyof typeof ATOMS_FRAMES): string {
   );
 }
 
-/** The Universe, light: the same, on white. */
+/** The Universe, light: the same on white, its atoms `LIGHT_ATOMS`, scaled with the wallpaper. */
 export const universeLightDesktop = (): string =>
   svgDocument(
     PRESETS.desktop,
-    figmaUniverseSvg(PRESETS.desktop.width / 1440),
+    figmaUniverseSvg(PRESETS.desktop.width / DRAWING_WIDTH, 'landscape', {
+      range: LIGHT_ATOMS,
+    }),
     GRAPHITE[0],
   );
 
 export const universeLightPhone = (): string =>
   svgDocument(
     PRESETS.phone,
-    figmaUniverseSvg(PRESETS.phone.width / UNIVERSE_PHONE.width, 'portrait'),
+    figmaUniverseSvg(PRESETS.phone.width / UNIVERSE_PHONE.width, 'portrait', {
+      range: LIGHT_ATOMS,
+    }),
     GRAPHITE[0],
   );
 
@@ -820,7 +860,6 @@ export function xBanner(): string {
   );
 }
 
-/** The X avatar: the mark two by two, Graphite 900 on white, inside the circle X crops it to. */
 /** The X avatar of the Intuition Universe, zoomed on its logo (`universeAvatarStars`), on white or on Midnight. */
 export function intuitionUniverseAvatar(ground: 'dark' | 'light'): string {
   const canvas = PRESETS['x-avatar'];
@@ -831,7 +870,11 @@ export function intuitionUniverseAvatar(ground: 'dark' | 'light'): string {
   );
 }
 
-export function xAvatar(): string {
+/**
+ * The X avatar: the mark two by two, inside the circle X crops it to:
+ * Graphite 900 on white, or the reversed mark, white on Midnight.
+ */
+export function xAvatar(ground: MarkGround = 'light'): string {
   const canvas = PRESETS['x-avatar'];
   const height = 0.4 * canvas.height;
   const frame = markFrame(0, 0, height);
@@ -843,9 +886,9 @@ export function xAvatar(): string {
         x: (canvas.width - frame.width) / 2,
         y: (canvas.height - height) / 2,
       },
-      'light',
+      ground,
     ),
-    GRAPHITE[0],
+    ground === 'dark' ? LOGO_HEX : GRAPHITE[0],
   );
 }
 

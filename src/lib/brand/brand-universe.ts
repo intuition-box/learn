@@ -249,15 +249,33 @@ export interface UniverseFrame {
 export const UNIVERSE_PHONE = { width: 760, height: 1648 } as const;
 
 /**
+ * How big the drawing's stars are drawn: each atom from `range[0]` to
+ * `range[1]` of the drawing's pixels by its side, smallest to largest. By
+ * default, each at its own size.
+ */
+export interface UniverseAtoms {
+  range?: readonly [number, number];
+}
+
+/** The drawing's smallest and largest stars' sides. */
+const SIDES = [
+  Math.min(...UNIVERSE_STARS.map(([, , side]) => side)),
+  Math.max(...UNIVERSE_STARS.map(([, , side]) => side)),
+] as const;
+
+/**
  * Saulo's Universe as SVG elements, scaled by `scale`: each of his stars an
  * atom, its role drawn by the homepage universe's shares, solid, in its
  * role's color. Landscape, as he drew it at 1440 × 810; portrait, for a
  * phone, his drawing turned a quarter, its stars moving with it while every
  * atom stays upright. The same on either ground: the document sets it.
+ * Every star's role is drawn, shown or not, so a star left out leaves the
+ * rest their roles.
  */
 export function figmaUniverseSvg(
   scale: number,
   layout: 'landscape' | 'portrait' | UniverseFrame = 'landscape',
+  { range }: UniverseAtoms = {},
 ): string {
   const { width, height } = UNIVERSE_DRAWING;
   const place = (x: number, y: number) => {
@@ -286,7 +304,11 @@ export function figmaUniverseSvg(
   const unit = 100;
   const atoms = UNIVERSE_STARS.map(([x, y, side]) => {
     const role = roleBy(random());
-    const size = ATOM_PER_SIDE * side;
+    const size =
+      range === undefined
+        ? ATOM_PER_SIDE * side
+        : range[0] +
+          ((side - SIDES[0]) / (SIDES[1] - SIDES[0])) * (range[1] - range[0]);
     const at = place(x + side / 2, y + side / 2);
     if (isUnderAvatar(at)) {
       return '';
